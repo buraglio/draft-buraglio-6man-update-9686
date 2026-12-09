@@ -60,7 +60,7 @@ self-generated or statically configured addresses with a DHCPv6 server,
 restoring the address-to-host traceability that network operators rely on
 for troubleshooting and forensic investigation.  That mechanism requires
 a conformant client implementation on the registering host.  Many
-devices, including IoT sensors, legacy endpoints, operational technology devices, 
+devices, including IoT sensors, legacy endpoints, operational technology devices,
 speciality instruments, and constrained 6LoWPAN nodes, do not and will not implement such a client.
 
 This document defines the behavior of a Proxy Registrar: a first-hop
