@@ -850,7 +850,7 @@ Singleton:
 # Acknowledgments
 {:numbered="false"}
 
-The authors would like to acknoledge the work and guidance of Ed Hopley and Tom Coffeen as well as the authors
+The authors would like to acknoledge the work and guidance of Ed Horley and Tom Coffeen as well as the authors
 of {{RFC9686}} (Warren Kumari, Suresh Krishnan,
 Rajiv Asati, Lorenzo Colitti, Jen Linkova, and Sheng Jiang)
 
