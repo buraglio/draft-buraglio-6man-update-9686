@@ -93,11 +93,10 @@ first-hop routers, enabling them to register addresses on behalf of
 hosts that have not or cannot perform self-registration, using the same
 DHCPv6 relay infrastructure already deployed.
 
-This document does not update {{RFC9686}}.  The Proxy Registrar role is
-an additive extension; server behavior specified herein applies only to
-Relay-Forward messages containing OPTION_ADDR_REG_PROXY and does not
-alter any normative behavior defined in {{RFC9686}} for clients or
-servers.
+This document does not update {{RFC9686}}.  The Proxy Registrar is a
+new role; the server behavior in Section 7 applies only to Relay-Forward
+messages containing OPTION_ADDR_REG_PROXY and does not change anything
+{{RFC9686}} specifies for clients or servers.
 
 
 # Conventions and Definitions
@@ -219,10 +218,8 @@ Registering Host's address, so that this validation passes unchanged.
 An OPTION_ADDR_REG_PROXY option (Section 5) in the Relay-Forward
 identifies the message as proxy-originated, and an
 OPTION_CLIENT_LINKLAYER_ADDR option {{RFC6939}} carries the
-Registering Host's link-layer address.  {{RFC9686}} Section 4.2.1
-was written to accommodate relayed client messages; this document
-intentionally extends that validation path to router-originated
-proxy messages.
+Registering Host's link-layer address.  {{RFC9686}} Section 4.2.1 defines this validation for relayed client
+messages; this document extends it to router-originated proxy messages.
 
 Existing RFC 9686-compliant DHCPv6 servers that do not recognize
 OPTION_ADDR_REG_PROXY silently ignore it and process the inner
@@ -353,11 +350,10 @@ implementation options subject to their applicability conditions.
 
 The Proxy Registrar SHOULD only register addresses on interfaces where
 the Router Advertisements it sends have the M or O flag set to 1.
-{{RFC9686}} Section 4.2 advises clients not to register unless such
-flags indicate DHCPv6 infrastructure is present; the same operational
-rationale applies to the Proxy Registrar.  The capability check defined
-in Section 6.2 provides a protocol-level confirmation of server support
-and MUST be performed regardless of flag state.
+{{RFC9686}} Section 4.2 reflects the same rationale for clients: without
+those flags there is likely no DHCPv6 infrastructure to receive the
+registration.  The capability check in Section 6.2 MUST be performed
+regardless of flag state.
 
 ## Capability Discovery
 The Proxy Registrar MUST verify that the DHCPv6 server supports
@@ -775,18 +771,18 @@ acceptance of Relay-Forward messages containing OPTION_ADDR_REG_PROXY
 to trusted relay addresses, using relay authentication mechanisms such
 as those described in {{RFC8213}}.
 
-Proxy registrations do not carry the FCFS SAVI trust guarantee
-described in {{RFC9686}} Section 6.  That guarantee depends on the
-ADDR-REG-INFORM being sent directly from the registered address,
-allowing FCFS SAVI ({{RFC7513}}) to validate the sender at Layer 2.
-In the proxy case the ADDR-REG-INFORM originates from the Proxy
-Registrar, not the host.  Where FCFS SAVI is deployed, it confirms
-that the Proxy Registrar has an active binding for the address --
-evidence that the router observed the address before registering it --
-but cannot directly validate that the registration message was sent by
-the legitimate address holder.  The trust model accordingly shifts from
-protocol-level source-address validation to administrative trust in the
-Proxy Registrar as a network-controlled device.
+{{RFC9686}} Section 6 notes that where FCFS SAVI ({{RFC7513}}) is
+deployed, the DHCPv6 server can trust that an ADDR-REG-INFORM was sent
+by the legitimate holder of the address, because FCFS SAVI validates
+the source address at Layer 2.  This guarantee does not extend to proxy
+registrations.  The ADDR-REG-INFORM originates from the Proxy
+Registrar, not the host, so FCFS SAVI cannot apply the same check to
+the registration message itself.  Where SAVI is in use, it confirms
+that the Proxy Registrar has an active binding for the address -- that
+the router observed the address on the link -- but that is not the same
+as validating that the registration came from the address holder.
+Trust in proxy registrations rests on the Proxy Registrar being a
+network-controlled device, not on the protocol.
 
 The DUID-LL the Proxy Registrar synthesizes from the Registering Host's
 link-layer address is deterministic and does not introduce tracking
