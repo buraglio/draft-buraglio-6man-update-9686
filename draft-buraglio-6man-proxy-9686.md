@@ -3,7 +3,7 @@ title: "Proxy Registration of Self-Generated IPv6 Addresses Using DHCPv6"
 abbrev: "DHCPv6 Proxy Address Registration"
 category: std
 
-docname: draft-buraglio-6man-proxy-9686-00
+docname: draft-buraglio-6man-proxy-9686-latest
 submissiontype: IETF
 number:
 date:
@@ -60,7 +60,7 @@ self-generated or statically configured addresses with a DHCPv6 server,
 restoring the address-to-host traceability that network operators rely on
 for troubleshooting and forensic investigation.  That mechanism requires
 a conformant client implementation on the registering host.  Many
-devices, including IoT sensors, legacy endpoints, operational technology devices, 
+devices, including IoT sensors, legacy endpoints, operational technology devices,
 speciality instruments, and constrained 6LoWPAN nodes, do not and will not implement such a client.
 
 This document defines the behavior of a Proxy Registrar: a first-hop
@@ -90,8 +90,13 @@ Improvement (SAVI) binding table ({{RFC7513}}), and in 6LoWPAN networks
 receives explicit Address Registration Options (ARO) from devices
 ({{RFC8505}}).  This document defines a Proxy Registrar role for
 first-hop routers, enabling them to register addresses on behalf of
-hosts that have not or are unable to performed self-registration, using the same
+hosts that have not or cannot perform self-registration, using the same
 DHCPv6 relay infrastructure already deployed.
+
+This document does not update {{RFC9686}}.  The Proxy Registrar is a
+new role; the server behavior in Section 7 applies only to Relay-Forward
+messages containing OPTION_ADDR_REG_PROXY and does not change anything
+{{RFC9686}} specifies for clients or servers.
 
 
 # Conventions and Definitions
@@ -182,6 +187,18 @@ register addresses on behalf of non-capable hosts, placing the
 resulting records in the same DHCPv6 server that operators already
 consult for address-to-host correlation.
 
+The same gap affects security architectures that require continuous
+verification of network-attached devices.  Active on-link scanning
+is disruptive, fails for quiet or unresponsive devices, and yields
+only a point-in-time snapshot rather than lifecycle information.  A
+Proxy Registrar provides passive, continuous device visibility --
+including the link-layer-to-IPv6 mapping via OPTION_CLIENT_LINKLAYER_ADDR
+({{RFC6939}}) -- without requiring host changes, network disturbance, or
+a separate collection infrastructure.  This is particularly relevant for
+IoT and other constrained devices where host-based agents are not feasible
+and on-link scanning of constrained networks is often impractical or
+physically impossible.
+
 # Protocol Overview
 
 The Proxy Registrar monitors its directly attached links for new
@@ -196,12 +213,13 @@ The key protocol element is the choice of relay encapsulation.
 {{RFC9686}} Section 4.2.1 specifies that when an ADDR-REG-INFORM is
 relayed, the server validates the registered address against the
 peer-address field of the innermost Relay-Forward message.  The Proxy
-Registrar exploits this by acting as the innermost relay, setting
-peer-address to the Registering Host's address, and including a new
-relay option, OPTION_ADDR_REG_PROXY (Section 5), that identifies the
-encapsulated message as a Proxy Registration.  An
+Registrar acts as the innermost relay, setting peer-address to the
+Registering Host's address, so that this validation passes unchanged.
+An OPTION_ADDR_REG_PROXY option (Section 5) in the Relay-Forward
+identifies the message as proxy-originated, and an
 OPTION_CLIENT_LINKLAYER_ADDR option {{RFC6939}} carries the
-Registering Host's link-layer address.
+Registering Host's link-layer address.  {{RFC9686}} Section 4.2.1 defines this validation for relayed client
+messages; this document extends it to router-originated proxy messages.
 
 Existing RFC 9686-compliant DHCPv6 servers that do not recognize
 OPTION_ADDR_REG_PROXY silently ignore it and process the inner
@@ -330,6 +348,13 @@ Triggers 1, 2, and 3 are preferred over trigger 4 wherever available.
 A Proxy Registrar MUST implement trigger 1.  Triggers 2, 3, and 4 are
 implementation options subject to their applicability conditions.
 
+The Proxy Registrar SHOULD only register addresses on interfaces where
+the Router Advertisements it sends have the M or O flag set to 1.
+{{RFC9686}} Section 4.2 reflects the same rationale for clients: without
+those flags there is likely no DHCPv6 infrastructure to receive the
+registration.  The capability check in Section 6.2 MUST be performed
+regardless of flag state.
+
 ## Capability Discovery
 The Proxy Registrar MUST verify that the DHCPv6 server supports
 address registration before sending any Proxy Registration.  It does
@@ -372,6 +397,20 @@ the Registering Host's link-layer address as observed from the detection
 trigger (DAD, SAVI binding, or ARO) with the hardware type set from the
 interface type, and OPTION_RELAY_MSG ({{RFC9915}}) containing the
 encapsulated ADDR-REG-INFORM.
+
+{{RFC6939}} Section 4 permits relay agents to include
+OPTION_CLIENT_LINKLAYER_ADDR at their discretion (MAY).  In the proxy
+registration context this option is effectively mandatory: the
+Registering Host performs no DHCPv6 exchange of its own, so the
+Proxy Registrar is the sole source from which the DHCPv6 server can
+learn the host's link-layer address.  Omitting it would produce a
+registration with no physical anchor -- an IPv6 address the server
+cannot associate with a device.  The MUST above reflects this
+operational dependency.  Note also that {{RFC6939}} Section 4 scopes
+its behavior to messages originating from clients (Solicit, Request,
+etc.); the Proxy Registrar generates the ADDR-REG-INFORM itself,
+placing this use case outside {{RFC6939}}'s originally specified scope
+but consistent with its purpose.
 
 The encapsulated ADDR-REG-INFORM (message type 36, {{RFC9686}}) MUST
 include a Client Identifier option containing a DUID-LL derived from the
@@ -705,6 +744,15 @@ normatively update {{RFC8929}}; if the 6lo Working Group wishes to
 adopt the Proxy Registrar role as a normative extension to the
 6BBR specification, a separate document is the appropriate path.
 
+For deployments requiring continuous device verification, proxy
+registration via the 6BBR provides an alternative to active on-link
+scanning of constrained networks, which is often impractical on
+low-power, lossy links and may be physically impossible from the
+backbone.  Security systems can query the DHCPv6 server for
+device-to-address mappings -- including the link-layer address
+carried in OPTION_CLIENT_LINKLAYER_ADDR -- rather than probing
+the constrained segment directly.
+
 # Security Considerations
 
 The security considerations of {{RFC9686}} apply in full to this
@@ -721,9 +769,20 @@ address-to-host mappings, undermining the traceability that this
 mechanism is designed to provide.  DHCPv6 servers SHOULD restrict
 acceptance of Relay-Forward messages containing OPTION_ADDR_REG_PROXY
 to trusted relay addresses, using relay authentication mechanisms such
-as those described in {{RFC8213}}.  First-hop security mechanisms,
-particularly FCFS SAVI ({{RFC7513}}), provide additional assurance that
-the Proxy Registrar observed a given address before registering it.
+as those described in {{RFC8213}}.
+
+{{RFC9686}} Section 6 notes that where FCFS SAVI ({{RFC7513}}) is
+deployed, the DHCPv6 server can trust that an ADDR-REG-INFORM was sent
+by the legitimate holder of the address, because FCFS SAVI validates
+the source address at Layer 2.  This guarantee does not extend to proxy
+registrations.  The ADDR-REG-INFORM originates from the Proxy
+Registrar, not the host, so FCFS SAVI cannot apply the same check to
+the registration message itself.  Where SAVI is in use, it confirms
+that the Proxy Registrar has an active binding for the address -- that
+the router observed the address on the link -- but that is not the same
+as validating that the registration came from the address holder.
+Trust in proxy registrations rests on the Proxy Registrar being a
+network-controlled device, not on the protocol.
 
 The DUID-LL the Proxy Registrar synthesizes from the Registering Host's
 link-layer address is deterministic and does not introduce tracking
