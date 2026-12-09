@@ -182,6 +182,18 @@ register addresses on behalf of non-capable hosts, placing the
 resulting records in the same DHCPv6 server that operators already
 consult for address-to-host correlation.
 
+The same gap affects security architectures that require continuous
+verification of network-attached devices.  Active on-link scanning
+is disruptive, fails for quiet or unresponsive devices, and yields
+only a point-in-time snapshot rather than lifecycle information.  A
+Proxy Registrar provides passive, continuous device visibility --
+including the link-layer-to-IPv6 mapping via OPTION_CLIENT_LINKLAYER_ADDR
+({{RFC6939}}) -- without requiring host changes, network disturbance, or
+a separate collection infrastructure.  This is particularly relevant for
+IoT and other constrained devices where host-based agents are not feasible
+and on-link scanning of constrained networks is often impractical or
+physically impossible.
+
 # Protocol Overview
 
 The Proxy Registrar monitors its directly attached links for new
@@ -372,6 +384,20 @@ the Registering Host's link-layer address as observed from the detection
 trigger (DAD, SAVI binding, or ARO) with the hardware type set from the
 interface type, and OPTION_RELAY_MSG ({{RFC9915}}) containing the
 encapsulated ADDR-REG-INFORM.
+
+{{RFC6939}} Section 4 permits relay agents to include
+OPTION_CLIENT_LINKLAYER_ADDR at their discretion (MAY).  In the proxy
+registration context this option is effectively mandatory: the
+Registering Host performs no DHCPv6 exchange of its own, so the
+Proxy Registrar is the sole source from which the DHCPv6 server can
+learn the host's link-layer address.  Omitting it would produce a
+registration with no physical anchor -- an IPv6 address the server
+cannot associate with a device.  The MUST above reflects this
+operational dependency.  Note also that {{RFC6939}} Section 4 scopes
+its behavior to messages originating from clients (Solicit, Request,
+etc.); the Proxy Registrar generates the ADDR-REG-INFORM itself,
+placing this use case outside {{RFC6939}}'s originally specified scope
+but consistent with its purpose.
 
 The encapsulated ADDR-REG-INFORM (message type 36, {{RFC9686}}) MUST
 include a Client Identifier option containing a DUID-LL derived from the
@@ -704,6 +730,15 @@ maintain equivalent binding tables.  This document does not
 normatively update {{RFC8929}}; if the 6lo Working Group wishes to
 adopt the Proxy Registrar role as a normative extension to the
 6BBR specification, a separate document is the appropriate path.
+
+For deployments requiring continuous device verification, proxy
+registration via the 6BBR provides an alternative to active on-link
+scanning of constrained networks, which is often impractical on
+low-power, lossy links and may be physically impossible from the
+backbone.  Security systems can query the DHCPv6 server for
+device-to-address mappings -- including the link-layer address
+carried in OPTION_CLIENT_LINKLAYER_ADDR -- rather than probing
+the constrained segment directly.
 
 # Security Considerations
 
