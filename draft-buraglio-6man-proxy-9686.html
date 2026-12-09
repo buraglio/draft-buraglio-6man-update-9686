@@ -7,13 +7,13 @@
 <title>Proxy Registration of Self-Generated IPv6 Addresses Using DHCPv6</title>
 <meta content="Nick Buraglio" name="author">
 <meta content="
-       A prior RFC defines a method for IPv6 hosts to register their
+       RFC 9686 defines a method for IPv6 hosts to register their
 self-generated or statically configured addresses with a DHCPv6 server,
 restoring the address-to-host traceability that network operators rely on
 for troubleshooting and forensic investigation.  That mechanism requires
 a conformant client implementation on the registering host.  Many
-devices, including IoT sensors, legacy endpoints, and constrained
-6LoWPAN nodes, do not and will not implement such a client. 
+devices, including IoT sensors, legacy endpoints, operational technology devices,
+speciality instruments, and constrained 6LoWPAN nodes, do not and will not implement such a client. 
        This document defines the behavior of a Proxy Registrar: a first-hop
 IPv6 router that observes address assignment events on its links and
 performs DHCPv6 address registrations on behalf of hosts that have not
@@ -30,21 +30,21 @@ changes to interoperate with a Proxy Registrar.
 <meta content="IoT" name="keyword">
 <meta content="address registration" name="keyword">
 <meta content="proxy" name="keyword">
-<meta content="draft-buraglio-6man-proxy-9686-00" name="ietf.draft">
+<meta content="draft-buraglio-6man-proxy-9686-latest" name="ietf.draft">
 <!-- Generator version information:
   xml2rfc 3.35.0
     Python 3.14.10
-    ConfigArgParse 1.10.1
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
-    lxml 6.1.1
+    lxml 6.2.1
     natsort 8.4.0
-    platformdirs 4.14.7
+    platformdirs 4.14.9
     pycountry 24.6.1
-    PyYAML 6.0.3
-    requests 2.33.1
-    wcwidth 0.9.4
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
 -->
 <link href="draft-buraglio-6man-proxy-9686.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1060,11 +1060,11 @@ svg {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">DHCPv6 Proxy Address Registration</td>
-<td class="right">November 2026</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Buraglio</td>
-<td class="center">Expires 30 May 2027</td>
+<td class="center">Expires 12 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1072,17 +1072,17 @@ svg {
 <div id="internal-metadata" class="document-information">
 <dl id="identifiers">
 <dt class="label-workgroup">Workgroup:</dt>
-<dd class="workgroup">6man</dd>
+<dd class="workgroup">IPv6 Maintenance</dd>
 <dt class="label-internet-draft">Internet-Draft:</dt>
-<dd class="internet-draft">draft-buraglio-6man-proxy-9686-00</dd>
+<dd class="internet-draft">draft-buraglio-6man-proxy-9686-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-11-26" class="published">26 November 2026</time>
+<time datetime="2026-12-09" class="published">9 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-05-30">30 May 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-12">12 June 2027</time></dd>
 <dt class="label-authors">Author:</dt>
 <dd class="authors">
 <div class="author">
@@ -1095,13 +1095,13 @@ svg {
 <h1 id="title">Proxy Registration of Self-Generated IPv6 Addresses Using DHCPv6</h1>
 <section id="section-abstract">
       <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
-<p id="section-abstract-1">A prior RFC defines a method for IPv6 hosts to register their
+<p id="section-abstract-1">RFC 9686 defines a method for IPv6 hosts to register their
 self-generated or statically configured addresses with a DHCPv6 server,
 restoring the address-to-host traceability that network operators rely on
 for troubleshooting and forensic investigation.  That mechanism requires
 a conformant client implementation on the registering host.  Many
-devices, including IoT sensors, legacy endpoints, and constrained
-6LoWPAN nodes, do not and will not implement such a client.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+devices, including IoT sensors, legacy endpoints, operational technology devices,
+speciality instruments, and constrained 6LoWPAN nodes, do not and will not implement such a client.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
 <p id="section-abstract-2">This document defines the behavior of a Proxy Registrar: a first-hop
 IPv6 router that observes address assignment events on its links and
 performs DHCPv6 address registrations on behalf of hosts that have not
@@ -1117,11 +1117,11 @@ changes to interoperate with a Proxy Registrar.<a href="#section-abstract-2" cla
       </h2>
 <p id="section-note.1-1">This note is to be removed before publishing as an RFC.<a href="#section-note.1-1" class="pilcrow">¶</a></p>
 <p id="section-note.1-2">
-        The latest revision of this draft can be found at <span><a href="https://buraglio.github.io/draft-buraglio-6man-update-9686/">https://buraglio.github.io/draft-buraglio-6man-update-9686/</a></span>.
+        The latest revision of this draft can be found at <span><a href="https://buraglio.github.io/draft-buraglio-6man-update-9686/draft-buraglio-6man-proxy-9686.html">https://buraglio.github.io/draft-buraglio-6man-update-9686/draft-buraglio-6man-proxy-9686.html</a></span>.
         Status information for this document may be found at <span><a href="https://datatracker.ietf.org/doc/draft-buraglio-6man-proxy-9686/">https://datatracker.ietf.org/doc/draft-buraglio-6man-proxy-9686/</a></span>.<a href="#section-note.1-2" class="pilcrow">¶</a></p>
 <p id="section-note.1-3">
         Discussion of this document takes place on the
-        6man Working Group mailing list (<span><a href="mailto:ipv6@ietf.org">mailto:ipv6@ietf.org</a></span>),
+        IPv6 Maintenance Working Group mailing list (<span><a href="mailto:ipv6@ietf.org">mailto:ipv6@ietf.org</a></span>),
         which is archived at <span><a href="https://mailarchive.ietf.org/arch/browse/ipv6/">https://mailarchive.ietf.org/arch/browse/ipv6/</a></span>.
         Subscribe at <span><a href="https://www.ietf.org/mailman/listinfo/ipv6/">https://www.ietf.org/mailman/listinfo/ipv6/</a></span>.<a href="#section-note.1-3" class="pilcrow">¶</a></p>
 <p id="section-note.1-4">Source for this draft and an issue tracker can be found at
@@ -1146,7 +1146,7 @@ changes to interoperate with a Proxy Registrar.<a href="#section-abstract-2" cla
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 30 May 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 12 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1255,7 +1255,7 @@ changes to interoperate with a Proxy Registrar.<a href="#section-abstract-2" cla
 </nav>
 </section>
 </div>
-<div id="intro">
+<div id="introduction">
 <section id="section-1">
       <h2 id="name-introduction">
 <a href="#section-1" class="section-number selfRef">1. </a><a href="#name-introduction" class="section-name selfRef">Introduction</a>
@@ -1273,20 +1273,15 @@ Improvement (SAVI) binding table (<span>[<a href="#RFC7513" class="cite xref">RF
 receives explicit Address Registration Options (ARO) from devices
 (<span>[<a href="#RFC8505" class="cite xref">RFC8505</a>]</span>).  This document defines a Proxy Registrar role for
 first-hop routers, enabling them to register addresses on behalf of
-hosts that have not performed self-registration, using the same
-DHCPv6 relay infrastructure already deployed in most networks.<a href="#section-1-2" class="pilcrow">¶</a></p>
-<p id="section-1-3">The remainder of this document is organized as follows.
-<a href="#problem" class="auto internal xref">Section 3</a> describes the problem in detail.
-<a href="#overview" class="auto internal xref">Section 4</a> provides a protocol overview.
-<a href="#option" class="auto internal xref">Section 5</a> defines the new OPTION_ADDR_REG_PROXY relay option.
-<a href="#proxy-behavior" class="auto internal xref">Section 6</a> specifies Proxy Registrar behavior.
-<a href="#server" class="auto internal xref">Section 7</a> specifies DHCPv6 server behavior.
-<a href="#iot" class="auto internal xref">Section 8</a> discusses IoT and constrained-network considerations.
-<a href="#security" class="auto internal xref">Section 9</a> and <a href="#privacy" class="auto internal xref">Section 10</a> address security and privacy.
-<a href="#iana" class="auto internal xref">Section 11</a> contains IANA considerations.<a href="#section-1-3" class="pilcrow">¶</a></p>
+hosts that have not or cannot perform self-registration, using the same
+DHCPv6 relay infrastructure already deployed.<a href="#section-1-2" class="pilcrow">¶</a></p>
+<p id="section-1-3">This document does not update <span>[<a href="#RFC9686" class="cite xref">RFC9686</a>]</span>.  The Proxy Registrar is a
+new role; the server behavior in Section 7 applies only to Relay-Forward
+messages containing OPTION_ADDR_REG_PROXY and does not change anything
+<span>[<a href="#RFC9686" class="cite xref">RFC9686</a>]</span> specifies for clients or servers.<a href="#section-1-3" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="conventions">
+<div id="conventions-and-definitions">
 <section id="section-2">
       <h2 id="name-conventions-and-definitions">
 <a href="#section-2" class="section-number selfRef">2. </a><a href="#name-conventions-and-definitions" class="section-name selfRef">Conventions and Definitions</a>
@@ -1295,7 +1290,7 @@ DHCPv6 relay infrastructure already deployed in most networks.<a href="#section-
 "<span class="bcp14">MAY</span>", and "<span class="bcp14">OPTIONAL</span>" in this document are to be interpreted as
 described in BCP 14 <span>[<a href="#RFC2119" class="cite xref">RFC2119</a>]</span> <span>[<a href="#RFC8174" class="cite xref">RFC8174</a>]</span> when, and only when, they
 appear in all capitals, as shown here.<a href="#section-2-1" class="pilcrow">¶</a></p>
-<p id="section-2-2">Terms defined in <span>[<a href="#RFC9686" class="cite xref">RFC9686</a>]</span> are used as defined therein, including
+<p id="section-2-2">Terms defined in <span>[<a href="#RFC9686" class="cite xref">RFC9686</a>]</span> are used as defined in said document, including
 ADDR-REG-INFORM, ADDR-REG-REPLY, and OPTION_ADDR_REG_ENABLE.<a href="#section-2-2" class="pilcrow">¶</a></p>
 <p id="section-2-3">This document defines the following additional terms:<a href="#section-2-3" class="pilcrow">¶</a></p>
 <span class="break"></span><dl class="dlParallel" id="section-2-4">
@@ -1333,7 +1328,7 @@ registration is occurring.<a href="#section-2-4.8.1" class="pilcrow">¶</a></p>
 </dl>
 </section>
 </div>
-<div id="problem">
+<div id="problem-statement">
 <section id="section-3">
       <h2 id="name-problem-statement">
 <a href="#section-3" class="section-number selfRef">3. </a><a href="#name-problem-statement" class="section-name selfRef">Problem Statement</a>
@@ -1394,30 +1389,42 @@ defines behavior for a Proxy Registrar that exploits this position to
 register addresses on behalf of non-capable hosts, placing the
 resulting records in the same DHCPv6 server that operators already
 consult for address-to-host correlation.<a href="#section-3-7" class="pilcrow">¶</a></p>
+<p id="section-3-8">The same gap affects security architectures that require continuous
+verification of network-attached devices.  Active on-link scanning
+is disruptive, fails for quiet or unresponsive devices, and yields
+only a point-in-time snapshot rather than lifecycle information.  A
+Proxy Registrar provides passive, continuous device visibility --
+including the link-layer-to-IPv6 mapping via OPTION_CLIENT_LINKLAYER_ADDR
+(<span>[<a href="#RFC6939" class="cite xref">RFC6939</a>]</span>) -- without requiring host changes, network disturbance, or
+a separate collection infrastructure.  This is particularly relevant for
+IoT and other constrained devices where host-based agents are not feasible
+and on-link scanning of constrained networks is often impractical or
+physically impossible.<a href="#section-3-8" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="overview">
+<div id="protocol-overview">
 <section id="section-4">
       <h2 id="name-protocol-overview">
 <a href="#section-4" class="section-number selfRef">4. </a><a href="#name-protocol-overview" class="section-name selfRef">Protocol Overview</a>
       </h2>
 <p id="section-4-1">The Proxy Registrar monitors its directly attached links for new
 globally-scoped IPv6 addresses appearing on Registering Hosts (see
-<a href="#detection" class="auto internal xref">Section 6.1</a>).  Upon detecting a new address, the Proxy Registrar
+Section 6.1).  Upon detecting a new address, the Proxy Registrar
 first verifies that the DHCPv6 server supports address registration
-(<a href="#capability" class="auto internal xref">Section 6.2</a>), then constructs an ADDR-REG-INFORM message on
+(Section 6.2), then constructs an ADDR-REG-INFORM message on
 behalf of the Registering Host and delivers it to the DHCPv6 server
-via the existing relay infrastructure (<a href="#procedure" class="auto internal xref">Section 6.3</a>).<a href="#section-4-1" class="pilcrow">¶</a></p>
+via the existing relay infrastructure (Section 6.3).<a href="#section-4-1" class="pilcrow">¶</a></p>
 <p id="section-4-2">The key protocol element is the choice of relay encapsulation.
 <span>[<a href="#RFC9686" class="cite xref">RFC9686</a>]</span> Section 4.2.1 specifies that when an ADDR-REG-INFORM is
 relayed, the server validates the registered address against the
 peer-address field of the innermost Relay-Forward message.  The Proxy
-Registrar exploits this by acting as the innermost relay, setting
-peer-address to the Registering Host's address, and including a new
-relay option, OPTION_ADDR_REG_PROXY (<a href="#option" class="auto internal xref">Section 5</a>), that identifies the
-encapsulated message as a Proxy Registration.  An
+Registrar acts as the innermost relay, setting peer-address to the
+Registering Host's address, so that this validation passes unchanged.
+An OPTION_ADDR_REG_PROXY option (Section 5) in the Relay-Forward
+identifies the message as proxy-originated, and an
 OPTION_CLIENT_LINKLAYER_ADDR option <span>[<a href="#RFC6939" class="cite xref">RFC6939</a>]</span> carries the
-Registering Host's link-layer address.<a href="#section-4-2" class="pilcrow">¶</a></p>
+Registering Host's link-layer address.  <span>[<a href="#RFC9686" class="cite xref">RFC9686</a>]</span> Section 4.2.1 defines this validation for relayed client
+messages; this document extends it to router-originated proxy messages.<a href="#section-4-2" class="pilcrow">¶</a></p>
 <p id="section-4-3">Existing RFC 9686-compliant DHCPv6 servers that do not recognize
 OPTION_ADDR_REG_PROXY silently ignore it and process the inner
 ADDR-REG-INFORM normally, requiring no server-side changes for
@@ -1462,13 +1469,13 @@ basic interoperability.<a href="#section-4-3" class="pilcrow">¶</a></p>
 <p id="section-4-5">If the Proxy Registrar detects that the Registering Host has
 performed Self-Registration (by snooping ADDR-REG-INFORM traffic
 on the link), it suppresses or withdraws its Proxy Registration to
-avoid duplicate entries at the server (<a href="#dedup" class="auto internal xref">Section 6.6</a>).  The Proxy
+avoid duplicate entries at the server (Section 6.6).  The Proxy
 Registrar tracks registered addresses in a Proxy Registration Table
-(<a href="#table" class="auto internal xref">Section 6.8</a>) and issues refreshes and expirations as the address
-lifetime evolves (<a href="#refresh" class="auto internal xref">Section 6.7</a>).<a href="#section-4-5" class="pilcrow">¶</a></p>
+(Section 6.8) and issues refreshes and expirations as the address
+lifetime evolves (Section 6.7).<a href="#section-4-5" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="option">
+<div id="the-optionaddrregproxy-option">
 <section id="section-5">
       <h2 id="name-the-option_addr_reg_proxy-o">
 <a href="#section-5" class="section-number selfRef">5. </a><a href="#name-the-option_addr_reg_proxy-o" class="section-name selfRef">The OPTION_ADDR_REG_PROXY Option</a>
@@ -1513,18 +1520,18 @@ regardless of whether the server recognizes OPTION_ADDR_REG_PROXY.
 This ensures backward compatibility: a Proxy Registrar interoperates
 with any existing <span>[<a href="#RFC9686" class="cite xref">RFC9686</a>]</span>-compliant server.<a href="#section-5-5" class="pilcrow">¶</a></p>
 <p id="section-5-6">A DHCPv6 server that does recognize this option <span class="bcp14">SHOULD</span> record the
-proxy-origin of the registration (see <a href="#server" class="auto internal xref">Section 7</a>).  The presence of
+proxy-origin of the registration (see Section 7).  The presence of
 this option <span class="bcp14">MUST NOT</span> cause the server to alter its validation of the
 inner ADDR-REG-INFORM; validation follows <span>[<a href="#RFC9686" class="cite xref">RFC9686</a>]</span> Section 4.2.1
 unchanged.<a href="#section-5-6" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="proxy-behavior">
+<div id="proxy-registrar-behavior">
 <section id="section-6">
       <h2 id="name-proxy-registrar-behavior">
 <a href="#section-6" class="section-number selfRef">6. </a><a href="#name-proxy-registrar-behavior" class="section-name selfRef">Proxy Registrar Behavior</a>
       </h2>
-<div id="detection">
+<div id="address-detection">
 <section id="section-6.1">
         <h3 id="name-address-detection">
 <a href="#section-6.1" class="section-number selfRef">6.1. </a><a href="#name-address-detection" class="section-name selfRef">Address Detection</a>
@@ -1558,7 +1565,7 @@ DAD snooping alone.<a href="#section-6.1-3.2.1" class="pilcrow">¶</a></p>
 a Neighbor Solicitation carrying an Address Registration Option
 (<span>[<a href="#RFC8505" class="cite xref">RFC8505</a>]</span>) that creates or updates a binding for a
 globally-scoped address.  This is the normative trigger when
-operating as a 6LoWPAN Backbone Router; see <a href="#iot" class="auto internal xref">Section 8</a>.<a href="#section-6.1-3.3.1" class="pilcrow">¶</a></p>
+operating as a 6LoWPAN Backbone Router; see Section 8.<a href="#section-6.1-3.3.1" class="pilcrow">¶</a></p>
 </li>
           <li id="section-6.1-3.4">
             <p id="section-6.1-3.4.1"><strong>Neighbor cache REACHABLE transition.</strong>  A new globally-scoped
@@ -1572,9 +1579,15 @@ above.<a href="#section-6.1-3.4.1" class="pilcrow">¶</a></p>
 <p id="section-6.1-4">Triggers 1, 2, and 3 are preferred over trigger 4 wherever available.
 A Proxy Registrar <span class="bcp14">MUST</span> implement trigger 1.  Triggers 2, 3, and 4 are
 implementation options subject to their applicability conditions.<a href="#section-6.1-4" class="pilcrow">¶</a></p>
+<p id="section-6.1-5">The Proxy Registrar <span class="bcp14">SHOULD</span> only register addresses on interfaces where
+the Router Advertisements it sends have the M or O flag set to 1.
+<span>[<a href="#RFC9686" class="cite xref">RFC9686</a>]</span> Section 4.2 reflects the same rationale for clients: without
+those flags there is likely no DHCPv6 infrastructure to receive the
+registration.  The capability check in Section 6.2 <span class="bcp14">MUST</span> be performed
+regardless of flag state.<a href="#section-6.1-5" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="capability">
+<div id="capability-discovery">
 <section id="section-6.2">
         <h3 id="name-capability-discovery">
 <a href="#section-6.2" class="section-number selfRef">6.2. </a><a href="#name-capability-discovery" class="section-name selfRef">Capability Discovery</a>
@@ -1596,13 +1609,13 @@ DHCPv6 server address changes or if the Proxy Registrar receives a
 Reply that does not include OPTION_ADDR_REG_ENABLE.<a href="#section-6.2-3" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="procedure">
+<div id="proxy-registration-procedure">
 <section id="section-6.3">
         <h3 id="name-proxy-registration-procedure">
 <a href="#section-6.3" class="section-number selfRef">6.3. </a><a href="#name-proxy-registration-procedure" class="section-name selfRef">Proxy Registration Procedure</a>
         </h3>
-<p id="section-6.3-1">Upon detecting a new address per <a href="#detection" class="auto internal xref">Section 6.1</a> and confirming server
-support per <a href="#capability" class="auto internal xref">Section 6.2</a>, the Proxy Registrar sends a Relay-Forward
+<p id="section-6.3-1">Upon detecting a new address per Section 6.1 and confirming server
+support per Section 6.2, the Proxy Registrar sends a Relay-Forward
 message with the following field values.<a href="#section-6.3-1" class="pilcrow">¶</a></p>
 <p id="section-6.3-2">The outer Relay-Forward uses msg-type RELAY-FORW (12) per <span>[<a href="#RFC9915" class="cite xref">RFC9915</a>]</span>.
 The hop-count <span class="bcp14">MUST</span> be set to 0; the Proxy Registrar is always the
@@ -1614,13 +1627,26 @@ Registrar's global unicast address on the client-facing interface,
 identifying the client's link to the server.  The peer-address <span class="bcp14">MUST</span> be
 set to the IPv6 address being registered; this value <span class="bcp14">MUST</span> equal the
 address in the IA Address option of the encapsulated ADDR-REG-INFORM.<a href="#section-6.3-2" class="pilcrow">¶</a></p>
-<p id="section-6.3-3">The Relay-Forward <span class="bcp14">MUST</span> include OPTION_ADDR_REG_PROXY (<a href="#option" class="auto internal xref">Section 5</a>) to
+<p id="section-6.3-3">The Relay-Forward <span class="bcp14">MUST</span> include OPTION_ADDR_REG_PROXY (Section 5) to
 signal proxy origin, OPTION_CLIENT_LINKLAYER_ADDR (<span>[<a href="#RFC6939" class="cite xref">RFC6939</a>]</span>) set to
 the Registering Host's link-layer address as observed from the detection
 trigger (DAD, SAVI binding, or ARO) with the hardware type set from the
 interface type, and OPTION_RELAY_MSG (<span>[<a href="#RFC9915" class="cite xref">RFC9915</a>]</span>) containing the
 encapsulated ADDR-REG-INFORM.<a href="#section-6.3-3" class="pilcrow">¶</a></p>
-<p id="section-6.3-4">The encapsulated ADDR-REG-INFORM (message type 36, <span>[<a href="#RFC9686" class="cite xref">RFC9686</a>]</span>) <span class="bcp14">MUST</span>
+<p id="section-6.3-4"><span>[<a href="#RFC6939" class="cite xref">RFC6939</a>]</span> Section 4 permits relay agents to include
+OPTION_CLIENT_LINKLAYER_ADDR at their discretion (<span class="bcp14">MAY</span>).  In the proxy
+registration context this option is effectively mandatory: the
+Registering Host performs no DHCPv6 exchange of its own, so the
+Proxy Registrar is the sole source from which the DHCPv6 server can
+learn the host's link-layer address.  Omitting it would produce a
+registration with no physical anchor -- an IPv6 address the server
+cannot associate with a device.  The <span class="bcp14">MUST</span> above reflects this
+operational dependency.  Note also that <span>[<a href="#RFC6939" class="cite xref">RFC6939</a>]</span> Section 4 scopes
+its behavior to messages originating from clients (Solicit, Request,
+etc.); the Proxy Registrar generates the ADDR-REG-INFORM itself,
+placing this use case outside <span>[<a href="#RFC6939" class="cite xref">RFC6939</a>]</span>'s originally specified scope
+but consistent with its purpose.<a href="#section-6.3-4" class="pilcrow">¶</a></p>
+<p id="section-6.3-5">The encapsulated ADDR-REG-INFORM (message type 36, <span>[<a href="#RFC9686" class="cite xref">RFC9686</a>]</span>) <span class="bcp14">MUST</span>
 include a Client Identifier option containing a DUID-LL derived from the
 Registering Host's link-layer address per <span>[<a href="#RFC9915" class="cite xref">RFC9915</a>]</span> Section 11.4.
 This derivation is deterministic from the link-layer address and requires
@@ -1629,31 +1655,31 @@ registered; the valid-lifetime <span class="bcp14">MUST</span> be set to the rem
 of the prefix containing the registered address at the time of
 registration, as advertised in the most recent Router Advertisement sent
 by the Proxy Registrar for that prefix.  The preferred-lifetime and
-valid-lifetime are described further in <a href="#refresh" class="auto internal xref">Section 6.7</a>.  The inner
+valid-lifetime are described further in Section 6.7.  The inner
 ADDR-REG-INFORM <span class="bcp14">MUST NOT</span> contain a Server Identifier option or an Option
-Request Option.<a href="#section-6.3-4" class="pilcrow">¶</a></p>
-<p id="section-6.3-5">The Relay-Forward is sent to the All_DHCP_Relay_Agents_and_Servers
+Request Option.<a href="#section-6.3-5" class="pilcrow">¶</a></p>
+<p id="section-6.3-6">The Relay-Forward is sent to the All_DHCP_Relay_Agents_and_Servers
 multicast address (ff02::1:2) or unicast to the server if the server
 address is known from a prior DHCPv6 exchange.  Per <span>[<a href="#RFC9915" class="cite xref">RFC9915</a>]</span>
 Section 19.1, ADDR-REG-REPLY is returned unicast to the Proxy
-Registrar's source address.<a href="#section-6.3-5" class="pilcrow">¶</a></p>
-<p id="section-6.3-6">If the DHCPv6 server holds an existing binding for the Registering Host
+Registrar's source address.<a href="#section-6.3-6" class="pilcrow">¶</a></p>
+<p id="section-6.3-7">If the DHCPv6 server holds an existing binding for the Registering Host
 with a different DUID type (e.g., DUID-UUID from a prior stateful DHCPv6
 exchange), the server <span class="bcp14">MAY</span> correlate the two records using the link-layer
-address in OPTION_CLIENT_LINKLAYER_ADDR.<a href="#section-6.3-6" class="pilcrow">¶</a></p>
-<p id="section-6.3-7">The Proxy Registrar <span class="bcp14">MUST</span> register each globally-scoped unicast address
+address in OPTION_CLIENT_LINKLAYER_ADDR.<a href="#section-6.3-7" class="pilcrow">¶</a></p>
+<p id="section-6.3-8">The Proxy Registrar <span class="bcp14">MUST</span> register each globally-scoped unicast address
 of a Registering Host independently.  A host with addresses from
 multiple prefixes will have one Proxy Registration Table entry per
-address, each managed with its own procedure and lifetime.<a href="#section-6.3-7" class="pilcrow">¶</a></p>
+address, each managed with its own procedure and lifetime.<a href="#section-6.3-8" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="state-machine">
+<div id="proxy-registrar-state-machine">
 <section id="section-6.4">
         <h3 id="name-proxy-registrar-state-machi">
 <a href="#section-6.4" class="section-number selfRef">6.4. </a><a href="#name-proxy-registrar-state-machi" class="section-name selfRef">Proxy Registrar State Machine</a>
         </h3>
 <p id="section-6.4-1">The Proxy Registrar maintains per-address state in the Proxy
-Registration Table (<a href="#table" class="auto internal xref">Section 6.8</a>).  Each entry transitions through the
+Registration Table (Section 6.8).  Each entry transitions through the
 following states:<a href="#section-6.4-1" class="pilcrow">¶</a></p>
 <span class="break"></span><dl class="dlParallel" id="section-6.4-2">
           <dt id="section-6.4-2.1">PENDING:</dt>
@@ -1689,7 +1715,7 @@ registrations or refreshes for this address.<a href="#section-6.4-2.8.1" class="
             <p id="section-6.4-4.1.1">PENDING -&gt; REGISTERED: an ADDR-REG-REPLY is received with success
 status (Status Code absent or Success).  The Proxy Registrar
 updates the registration timestamp and schedules the next refresh
-per <a href="#refresh" class="auto internal xref">Section 6.7</a>.<a href="#section-6.4-4.1.1" class="pilcrow">¶</a></p>
+per Section 6.7.<a href="#section-6.4-4.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-6.4-4.2">
             <p id="section-6.4-4.2.1">PENDING -&gt; FAILED: retransmission count reaches MRC (3) without
@@ -1700,14 +1726,14 @@ detection event for this address.<a href="#section-6.4-4.2.1" class="pilcrow">¶
 </li>
           <li class="normal" id="section-6.4-4.3">
             <p id="section-6.4-4.3.1">PENDING -&gt; SUPPRESSED: host Self-Registration is detected while
-the ADDR-REG-INFORM is in flight (see <a href="#dedup" class="auto internal xref">Section 6.6</a>).  The Proxy
+the ADDR-REG-INFORM is in flight (see Section 6.6).  The Proxy
 Registrar waits for the ADDR-REG-REPLY (or retransmission
 timeout), then sends a final ADDR-REG-INFORM with
 preferred-lifetime=0 and valid-lifetime=0 to withdraw the Proxy
 Registration, and transitions to SUPPRESSED.<a href="#section-6.4-4.3.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-6.4-4.4">
-            <p id="section-6.4-4.4.1">REGISTERED -&gt; PENDING: a refresh is due per <a href="#refresh" class="auto internal xref">Section 6.7</a>.  The
+            <p id="section-6.4-4.4.1">REGISTERED -&gt; PENDING: a refresh is due per Section 6.7.  The
 Proxy Registrar sends a new ADDR-REG-INFORM.<a href="#section-6.4-4.4.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-6.4-4.5">
@@ -1717,7 +1743,7 @@ preferred-lifetime=0 and valid-lifetime=0 to withdraw the Proxy
 Registration, then transitions to SUPPRESSED.<a href="#section-6.4-4.5.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-6.4-4.6">
-            <p id="section-6.4-4.6.1">REGISTERED -&gt; (removed): an expiry trigger fires per <a href="#refresh" class="auto internal xref">Section 6.7</a>.
+            <p id="section-6.4-4.6.1">REGISTERED -&gt; (removed): an expiry trigger fires per Section 6.7.
 The Proxy Registrar sends an ADDR-REG-INFORM with
 preferred-lifetime=0 and valid-lifetime=0, then removes the
 entry from the Proxy Registration Table.<a href="#section-6.4-4.6.1" class="pilcrow">¶</a></p>
@@ -1741,7 +1767,7 @@ address.  A transient gap exists between restart and repopulation
 during which the server's proxy-registration records may be more
 current than the Proxy Registrar's table.  This gap is bounded by
 ND reachability timescales and is acceptable for the operational
-use cases described in <a href="#problem" class="auto internal xref">Section 3</a>.<a href="#section-6.4-6" class="pilcrow">¶</a></p>
+use cases described in Section 3.<a href="#section-6.4-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="retransmission">
@@ -1781,10 +1807,10 @@ fields in the IA Address option <span class="bcp14">MUST</span> be updated to re
 current remaining lifetimes in each retransmission.<a href="#section-6.5-3" class="pilcrow">¶</a></p>
 <p id="section-6.5-4">Upon exhausting retransmissions (MRC reached) without receiving an
 ADDR-REG-REPLY, the Proxy Registrar <span class="bcp14">MUST</span> transition the entry to
-FAILED state (<a href="#state-machine" class="auto internal xref">Section 6.4</a>) and cease retransmission.  It <span class="bcp14">MUST NOT</span> retry until the next address detection event for that address.<a href="#section-6.5-4" class="pilcrow">¶</a></p>
+FAILED state (Section 6.4) and cease retransmission.  It <span class="bcp14">MUST NOT</span> retry until the next address detection event for that address.<a href="#section-6.5-4" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="dedup">
+<div id="duplicate-avoidance">
 <section id="section-6.6">
         <h3 id="name-duplicate-avoidance">
 <a href="#section-6.6" class="section-number selfRef">6.6. </a><a href="#name-duplicate-avoidance" class="section-name selfRef">Duplicate Avoidance</a>
@@ -1819,7 +1845,7 @@ address.  The Registering Host's own registration becomes the
 authoritative entry at the server.<a href="#section-6.6-6" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="refresh">
+<div id="refresh-and-expiry">
 <section id="section-6.7">
         <h3 id="name-refresh-and-expiry">
 <a href="#section-6.7" class="section-number selfRef">6.7. </a><a href="#name-refresh-and-expiry" class="section-name selfRef">Refresh and Expiry</a>
@@ -1848,7 +1874,7 @@ by external observers; they do not preclude operator-internal address
 management.  The network operator already has visibility of the host's
 topological location at the /64 boundary from the prefix assignment, so
 registering the specific /128 in the DHCPv6 server adds no information
-to external parties (see <a href="#privacy" class="auto internal xref">Section 10</a>).  When a host generates a new
+to external parties (see Section 10).  When a host generates a new
 temporary address, DAD for the new address triggers a new Proxy
 Registration entry; expiry of the old address follows the triggers
 described below.<a href="#section-6.7-5" class="pilcrow">¶</a></p>
@@ -1868,7 +1894,7 @@ to INCOMPLETE state or is removed (host unreachable or departed).<a href="#secti
 </li>
           <li class="normal" id="section-6.7-8.3">
             <p id="section-6.7-8.3.1">The ARO binding for the address expires, or an ARO with
-Registration Lifetime=0 is received (see <a href="#iot" class="auto internal xref">Section 8</a>).<a href="#section-6.7-8.3.1" class="pilcrow">¶</a></p>
+Registration Lifetime=0 is received (see Section 8).<a href="#section-6.7-8.3.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-6.7-8.4">
             <p id="section-6.7-8.4.1">The valid-lifetime of the prefix containing the address reaches
@@ -1877,7 +1903,7 @@ zero in the most recently sent Router Advertisement.<a href="#section-6.7-8.4.1"
         </ul>
 </section>
 </div>
-<div id="table">
+<div id="proxy-registration-table">
 <section id="section-6.8">
         <h3 id="name-proxy-registration-table">
 <a href="#section-6.8" class="section-number selfRef">6.8. </a><a href="#name-proxy-registration-table" class="section-name selfRef">Proxy Registration Table</a>
@@ -1892,7 +1918,7 @@ interface.  Each entry <span class="bcp14">MUST</span> contain at minimum:<a hre
             <p id="section-6.8-2.2.1">Registered IPv6 address<a href="#section-6.8-2.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-6.8-2.3">
-            <p id="section-6.8-2.3.1">Current state (per <a href="#state-machine" class="auto internal xref">Section 6.4</a>: PENDING, REGISTERED,
+            <p id="section-6.8-2.3.1">Current state (per Section 6.4: PENDING, REGISTERED,
 FAILED, or SUPPRESSED)<a href="#section-6.8-2.3.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-6.8-2.4">
@@ -1904,7 +1930,7 @@ FAILED, or SUPPRESSED)<a href="#section-6.8-2.3.1" class="pilcrow">¶</a></p>
         </ul>
 <p id="section-6.8-3">The table is implementation-internal; no wire format is defined.
 The Proxy Registrar <span class="bcp14">MUST</span> consult the table before sending any Proxy
-Registration to enforce duplicate avoidance per <a href="#dedup" class="auto internal xref">Section 6.6</a>.<a href="#section-6.8-3" class="pilcrow">¶</a></p>
+Registration to enforce duplicate avoidance per Section 6.6.<a href="#section-6.8-3" class="pilcrow">¶</a></p>
 <p id="section-6.8-4">A Registering Host with multiple globally-scoped unicast addresses
 has one entry per address.  Entries are independent: a SUPPRESSED
 entry for one address does not affect registration of other addresses
@@ -1913,7 +1939,7 @@ held by the same host.<a href="#section-6.8-4" class="pilcrow">¶</a></p>
 </div>
 </section>
 </div>
-<div id="server">
+<div id="dhcpv6-server-behavior">
 <section id="section-7">
       <h2 id="name-dhcpv6-server-behavior">
 <a href="#section-7" class="section-number selfRef">7. </a><a href="#name-dhcpv6-server-behavior" class="section-name selfRef">DHCPv6 Server Behavior</a>
@@ -1951,7 +1977,7 @@ per <span>[<a href="#RFC9686" class="cite xref">RFC9686</a>]</span> and <span>[<
 Registrar's source address.<a href="#section-7-6" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="iot">
+<div id="iot-and-constrained-network-considerations">
 <section id="section-8">
       <h2 id="name-iot-and-constrained-network">
 <a href="#section-8" class="section-number selfRef">8. </a><a href="#name-iot-and-constrained-network" class="section-name selfRef">IoT and Constrained Network Considerations</a>
@@ -1965,7 +1991,7 @@ access links.  The 6BBR:<a href="#section-8-2" class="pilcrow">¶</a></p>
 <li class="normal" id="section-8-3.1">
           <p id="section-8-3.1.1">Already maintains a binding table populated from NS ARO messages
 (<span>[<a href="#RFC8505" class="cite xref">RFC8505</a>]</span>), which constitutes the normative ARO trigger
-described in <a href="#detection" class="auto internal xref">Section 6.1</a>.<a href="#section-8-3.1.1" class="pilcrow">¶</a></p>
+described in Section 6.1.<a href="#section-8-3.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-8-3.2">
           <p id="section-8-3.2.1">Already acts as a Neighbor Discovery proxy for 6LoWPAN devices
@@ -1992,16 +2018,24 @@ corresponding address.<a href="#section-8-5" class="pilcrow">¶</a></p>
 <p id="section-8-6">After a 6BBR restart, ARO re-registrations from 6LoWPAN devices
 naturally repopulate the binding table, triggering new Proxy
 Registrations.  This is the same recovery path described in
-<a href="#state-machine" class="auto internal xref">Section 6.4</a> for the general case.<a href="#section-8-6" class="pilcrow">¶</a></p>
+Section 6.4 for the general case.<a href="#section-8-6" class="pilcrow">¶</a></p>
 <p id="section-8-7">Similar patterns apply to Thread border routers, Bluetooth mesh
 gateways, and other constrained-network access routers that
 maintain equivalent binding tables.  This document does not
 normatively update <span>[<a href="#RFC8929" class="cite xref">RFC8929</a>]</span>; if the 6lo Working Group wishes to
 adopt the Proxy Registrar role as a normative extension to the
 6BBR specification, a separate document is the appropriate path.<a href="#section-8-7" class="pilcrow">¶</a></p>
+<p id="section-8-8">For deployments requiring continuous device verification, proxy
+registration via the 6BBR provides an alternative to active on-link
+scanning of constrained networks, which is often impractical on
+low-power, lossy links and may be physically impossible from the
+backbone.  Security systems can query the DHCPv6 server for
+device-to-address mappings -- including the link-layer address
+carried in OPTION_CLIENT_LINKLAYER_ADDR -- rather than probing
+the constrained segment directly.<a href="#section-8-8" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="security">
+<div id="security-considerations">
 <section id="section-9">
       <h2 id="name-security-considerations">
 <a href="#section-9" class="section-number selfRef">9. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
@@ -2019,29 +2053,39 @@ address-to-host mappings, undermining the traceability that this
 mechanism is designed to provide.  DHCPv6 servers <span class="bcp14">SHOULD</span> restrict
 acceptance of Relay-Forward messages containing OPTION_ADDR_REG_PROXY
 to trusted relay addresses, using relay authentication mechanisms such
-as those described in <span>[<a href="#RFC8213" class="cite xref">RFC8213</a>]</span>.  First-hop security mechanisms,
-particularly FCFS SAVI (<span>[<a href="#RFC7513" class="cite xref">RFC7513</a>]</span>), provide additional assurance that
-the Proxy Registrar observed a given address before registering it.<a href="#section-9-2" class="pilcrow">¶</a></p>
-<p id="section-9-3">The DUID-LL the Proxy Registrar synthesizes from the Registering Host's
+as those described in <span>[<a href="#RFC8213" class="cite xref">RFC8213</a>]</span>.<a href="#section-9-2" class="pilcrow">¶</a></p>
+<p id="section-9-3"><span>[<a href="#RFC9686" class="cite xref">RFC9686</a>]</span> Section 6 notes that where FCFS SAVI (<span>[<a href="#RFC7513" class="cite xref">RFC7513</a>]</span>) is
+deployed, the DHCPv6 server can trust that an ADDR-REG-INFORM was sent
+by the legitimate holder of the address, because FCFS SAVI validates
+the source address at Layer 2.  This guarantee does not extend to proxy
+registrations.  The ADDR-REG-INFORM originates from the Proxy
+Registrar, not the host, so FCFS SAVI cannot apply the same check to
+the registration message itself.  Where SAVI is in use, it confirms
+that the Proxy Registrar has an active binding for the address -- that
+the router observed the address on the link -- but that is not the same
+as validating that the registration came from the address holder.
+Trust in proxy registrations rests on the Proxy Registrar being a
+network-controlled device, not on the protocol.<a href="#section-9-3" class="pilcrow">¶</a></p>
+<p id="section-9-4">The DUID-LL the Proxy Registrar synthesizes from the Registering Host's
 link-layer address is deterministic and does not introduce tracking
 capabilities beyond those already inherent in the link-layer address,
-which is observable by any on-link device.<a href="#section-9-3" class="pilcrow">¶</a></p>
-<p id="section-9-4">In deployments with active-standby first-hop redundancy (e.g., VRRP),
+which is observable by any on-link device.<a href="#section-9-4" class="pilcrow">¶</a></p>
+<p id="section-9-5">In deployments with active-standby first-hop redundancy (e.g., VRRP),
 only the active router typically forwards traffic and observes DAD, so
 only it acts as Proxy Registrar in practice.  In active-active
 deployments, two routers may independently register the same address.
 Because the DUID-LL derives from the Registering Host's MAC address
 rather than the router's, both registrations appear identical to the
 server, which receives idempotent refreshes from each.  Explicit
-election mechanisms for this scenario are out of scope.<a href="#section-9-4" class="pilcrow">¶</a></p>
+election mechanisms for this scenario are out of scope.<a href="#section-9-5" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="privacy">
+<div id="privacy-considerations">
 <section id="section-10">
       <h2 id="name-privacy-considerations">
 <a href="#section-10" class="section-number selfRef">10. </a><a href="#name-privacy-considerations" class="section-name selfRef">Privacy Considerations</a>
       </h2>
-<p id="section-10-1">Duplicate avoidance snooping (<a href="#dedup" class="auto internal xref">Section 6.6</a>) requires the Proxy Registrar
+<p id="section-10-1">Duplicate avoidance snooping (Section 6.6) requires the Proxy Registrar
 to observe ADDR-REG-INFORM messages sent by hosts to ff02::1:2.  On
 links without MLD snooping, this multicast traffic is visible to all
 on-link observers.  This exposure is identical to the case described in
@@ -2065,7 +2109,7 @@ derives from the host's link-layer address, which is already visible
 to any on-link observer via ND and DAD traffic.<a href="#section-10-3" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="iana">
+<div id="iana-considerations">
 <section id="section-11">
       <h2 id="name-iana-considerations">
 <a href="#section-11" class="section-number selfRef">11. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA Considerations</a>
@@ -2176,7 +2220,7 @@ in a Relay-Forward message.<a href="#section-11-3.4.1" class="pilcrow">¶</a></p
 <dl class="references">
 <dt id="I-D.ietf-6man-ipv6-neighbor-discovery-yang">[I-D.ietf-6man-ipv6-neighbor-discovery-yang]</dt>
         <dd>
-<span class="refAuthor">Zhang, F.</span>, <span class="refAuthor">Zhu, Y.</span>, <span class="refAuthor">Wu, B.</span>, and <span class="refAuthor">J. Hu</span>, <span class="refTitle">"YANG Data Model for IPv6 Neighbor Discovery"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-6man-ipv6-neighbor-discovery-yang-09</span>, <time datetime="2026-11-02" class="refDate">2 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-6man-ipv6-neighbor-discovery-yang-09">https://datatracker.ietf.org/doc/html/draft-ietf-6man-ipv6-neighbor-discovery-yang-09</a>&gt;</span>. </dd>
+<span class="refAuthor">Zhang, F.</span>, <span class="refAuthor">Zhu, Y.</span>, <span class="refAuthor">Wu, B.</span>, and <span class="refAuthor">J. Hu</span>, <span class="refTitle">"A YANG Data Model for IPv6 Neighbor Discovery"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-6man-ipv6-neighbor-discovery-yang-10</span>, <time datetime="2026-12-01" class="refDate">1 December 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-6man-ipv6-neighbor-discovery-yang-10">https://datatracker.ietf.org/doc/html/draft-ietf-6man-ipv6-neighbor-discovery-yang-10</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC2131">[RFC2131]</dt>
         <dd>
@@ -2208,11 +2252,9 @@ in a Relay-Forward message.<a href="#section-11-3.4.1" class="pilcrow">¶</a></p
       <h2 id="name-acknowledgments">
 <a href="#name-acknowledgments" class="section-name selfRef">Acknowledgments</a>
       </h2>
-<p id="appendix-A-1">The authors of <span>[<a href="#RFC9686" class="cite xref">RFC9686</a>]</span> (Warren Kumari, Suresh Krishnan,
-Rajiv Asati, Lorenzo Colitti, Jen Linkova, and Sheng Jiang)
-created the base mechanism that this document extends.  Their work
-on address registration provides the protocol foundation on which
-the Proxy Registrar role is built.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
+<p id="appendix-A-1">The authors would like to acknoledge the work and guidance of Ed Hopley and Tom Coffeen as well as the authors
+of <span>[<a href="#RFC9686" class="cite xref">RFC9686</a>]</span> (Warren Kumari, Suresh Krishnan,
+Rajiv Asati, Lorenzo Colitti, Jen Linkova, and Sheng Jiang)<a href="#appendix-A-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="authors-addresses">
