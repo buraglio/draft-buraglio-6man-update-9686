@@ -1273,8 +1273,12 @@ Improvement (SAVI) binding table (<span>[<a href="#RFC7513" class="cite xref">RF
 receives explicit Address Registration Options (ARO) from devices
 (<span>[<a href="#RFC8505" class="cite xref">RFC8505</a>]</span>).  This document defines a Proxy Registrar role for
 first-hop routers, enabling them to register addresses on behalf of
-hosts that have not or are unable to performed self-registration, using the same
+hosts that have not or cannot perform self-registration, using the same
 DHCPv6 relay infrastructure already deployed.<a href="#section-1-2" class="pilcrow">¶</a></p>
+<p id="section-1-3">This document does not update <span>[<a href="#RFC9686" class="cite xref">RFC9686</a>]</span>.  The Proxy Registrar is a
+new role; the server behavior in Section 7 applies only to Relay-Forward
+messages containing OPTION_ADDR_REG_PROXY and does not change anything
+<span>[<a href="#RFC9686" class="cite xref">RFC9686</a>]</span> specifies for clients or servers.<a href="#section-1-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="conventions-and-definitions">
@@ -1414,12 +1418,13 @@ via the existing relay infrastructure (Section 6.3).<a href="#section-4-1" class
 <span>[<a href="#RFC9686" class="cite xref">RFC9686</a>]</span> Section 4.2.1 specifies that when an ADDR-REG-INFORM is
 relayed, the server validates the registered address against the
 peer-address field of the innermost Relay-Forward message.  The Proxy
-Registrar exploits this by acting as the innermost relay, setting
-peer-address to the Registering Host's address, and including a new
-relay option, OPTION_ADDR_REG_PROXY (Section 5), that identifies the
-encapsulated message as a Proxy Registration.  An
+Registrar acts as the innermost relay, setting peer-address to the
+Registering Host's address, so that this validation passes unchanged.
+An OPTION_ADDR_REG_PROXY option (Section 5) in the Relay-Forward
+identifies the message as proxy-originated, and an
 OPTION_CLIENT_LINKLAYER_ADDR option <span>[<a href="#RFC6939" class="cite xref">RFC6939</a>]</span> carries the
-Registering Host's link-layer address.<a href="#section-4-2" class="pilcrow">¶</a></p>
+Registering Host's link-layer address.  <span>[<a href="#RFC9686" class="cite xref">RFC9686</a>]</span> Section 4.2.1 defines this validation for relayed client
+messages; this document extends it to router-originated proxy messages.<a href="#section-4-2" class="pilcrow">¶</a></p>
 <p id="section-4-3">Existing RFC 9686-compliant DHCPv6 servers that do not recognize
 OPTION_ADDR_REG_PROXY silently ignore it and process the inner
 ADDR-REG-INFORM normally, requiring no server-side changes for
@@ -1574,6 +1579,12 @@ above.<a href="#section-6.1-3.4.1" class="pilcrow">¶</a></p>
 <p id="section-6.1-4">Triggers 1, 2, and 3 are preferred over trigger 4 wherever available.
 A Proxy Registrar <span class="bcp14">MUST</span> implement trigger 1.  Triggers 2, 3, and 4 are
 implementation options subject to their applicability conditions.<a href="#section-6.1-4" class="pilcrow">¶</a></p>
+<p id="section-6.1-5">The Proxy Registrar <span class="bcp14">SHOULD</span> only register addresses on interfaces where
+the Router Advertisements it sends have the M or O flag set to 1.
+<span>[<a href="#RFC9686" class="cite xref">RFC9686</a>]</span> Section 4.2 reflects the same rationale for clients: without
+those flags there is likely no DHCPv6 infrastructure to receive the
+registration.  The capability check in Section 6.2 <span class="bcp14">MUST</span> be performed
+regardless of flag state.<a href="#section-6.1-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="capability-discovery">
@@ -2042,21 +2053,31 @@ address-to-host mappings, undermining the traceability that this
 mechanism is designed to provide.  DHCPv6 servers <span class="bcp14">SHOULD</span> restrict
 acceptance of Relay-Forward messages containing OPTION_ADDR_REG_PROXY
 to trusted relay addresses, using relay authentication mechanisms such
-as those described in <span>[<a href="#RFC8213" class="cite xref">RFC8213</a>]</span>.  First-hop security mechanisms,
-particularly FCFS SAVI (<span>[<a href="#RFC7513" class="cite xref">RFC7513</a>]</span>), provide additional assurance that
-the Proxy Registrar observed a given address before registering it.<a href="#section-9-2" class="pilcrow">¶</a></p>
-<p id="section-9-3">The DUID-LL the Proxy Registrar synthesizes from the Registering Host's
+as those described in <span>[<a href="#RFC8213" class="cite xref">RFC8213</a>]</span>.<a href="#section-9-2" class="pilcrow">¶</a></p>
+<p id="section-9-3"><span>[<a href="#RFC9686" class="cite xref">RFC9686</a>]</span> Section 6 notes that where FCFS SAVI (<span>[<a href="#RFC7513" class="cite xref">RFC7513</a>]</span>) is
+deployed, the DHCPv6 server can trust that an ADDR-REG-INFORM was sent
+by the legitimate holder of the address, because FCFS SAVI validates
+the source address at Layer 2.  This guarantee does not extend to proxy
+registrations.  The ADDR-REG-INFORM originates from the Proxy
+Registrar, not the host, so FCFS SAVI cannot apply the same check to
+the registration message itself.  Where SAVI is in use, it confirms
+that the Proxy Registrar has an active binding for the address -- that
+the router observed the address on the link -- but that is not the same
+as validating that the registration came from the address holder.
+Trust in proxy registrations rests on the Proxy Registrar being a
+network-controlled device, not on the protocol.<a href="#section-9-3" class="pilcrow">¶</a></p>
+<p id="section-9-4">The DUID-LL the Proxy Registrar synthesizes from the Registering Host's
 link-layer address is deterministic and does not introduce tracking
 capabilities beyond those already inherent in the link-layer address,
-which is observable by any on-link device.<a href="#section-9-3" class="pilcrow">¶</a></p>
-<p id="section-9-4">In deployments with active-standby first-hop redundancy (e.g., VRRP),
+which is observable by any on-link device.<a href="#section-9-4" class="pilcrow">¶</a></p>
+<p id="section-9-5">In deployments with active-standby first-hop redundancy (e.g., VRRP),
 only the active router typically forwards traffic and observes DAD, so
 only it acts as Proxy Registrar in practice.  In active-active
 deployments, two routers may independently register the same address.
 Because the DUID-LL derives from the Registering Host's MAC address
 rather than the router's, both registrations appear identical to the
 server, which receives idempotent refreshes from each.  Explicit
-election mechanisms for this scenario are out of scope.<a href="#section-9-4" class="pilcrow">¶</a></p>
+election mechanisms for this scenario are out of scope.<a href="#section-9-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="privacy-considerations">
