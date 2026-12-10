@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-08T08:42:48.576610+00:00",
+  "timestamp": "2026-12-10T11:37:52.270043+00:00",
   "repo": "buraglio/draft-buraglio-6man-update-9686",
   "labels": [
     {
@@ -55,5 +55,34 @@
     }
   ],
   "issues": [],
-  "pulls": []
+  "pulls": [
+    {
+      "number": 1,
+      "id": "PR_kwDOV8HGg88AAAABVfuJgA",
+      "title": "Updates for dhcp 79 zta scanning",
+      "url": "https://github.com/buraglio/draft-buraglio-6man-update-9686/pull/1",
+      "state": "MERGED",
+      "author": "buraglio",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-09T16:19:09Z",
+      "updatedAt": "2026-12-09T16:29:16Z",
+      "baseRepository": "buraglio/draft-buraglio-6man-update-9686",
+      "baseRefName": "main",
+      "baseRefOid": "81f207aa96dbed0efee0ed1c3fdd4415e358d893",
+      "headRepository": "buraglio/draft-buraglio-6man-update-9686",
+      "headRefName": "updates-for-dhcp-79-zta-scanning",
+      "headRefOid": "fb55602bc8bff425fb3d26a4330db46df6017d15",
+      "closedAt": "2026-12-09T16:29:16Z",
+      "mergedAt": "2026-12-09T16:29:16Z",
+      "mergedBy": "buraglio",
+      "mergeCommit": {
+        "oid": "44b60a9877faac4f2c043e4faa7f9c00ecbd934d"
+      },
+      "comments": [],
+      "reviews": []
+    }
+  ]
 }
